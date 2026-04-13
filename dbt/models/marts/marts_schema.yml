@@ -1,0 +1,157 @@
+version: 2
+
+models:
+  - name: mart_route_stability_daily
+    description: "Дневная витрина стабильности маршрутов по выполнению, отклонениям и сбоям."
+    columns:
+      - name: mart_route_stability_daily_id
+        tests:
+          - not_null
+          - unique
+      - name: service_date
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: route_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_route')
+                field: route_id
+      - name: transport_mode
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["electric_bus", "tram"]
+      - name: planned_trip_count
+        tests:
+          - not_null
+      - name: stable_trip_count
+        tests:
+          - not_null
+      - name: disrupted_trip_count
+        tests:
+          - not_null
+      - name: route_stability_score_pct
+        tests:
+          - not_null
+      - name: disrupted_trip_share_pct
+        tests:
+          - not_null
+
+  - name: mart_trip_reliability_daily
+    description: "Дневная витрина надежности выполнения рейсов по маршрутам."
+    columns:
+      - name: mart_trip_reliability_daily_id
+        tests:
+          - not_null
+          - unique
+      - name: service_date
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: route_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_route')
+                field: route_id
+      - name: planned_trip_count
+        tests:
+          - not_null
+      - name: completed_trip_count
+        tests:
+          - not_null
+      - name: cancelled_trip_count
+        tests:
+          - not_null
+      - name: completion_rate_pct
+        tests:
+          - not_null
+      - name: cancellation_rate_pct
+        tests:
+          - not_null
+
+  - name: mart_vehicle_availability_daily
+    description: "Дневная витрина доступности подвижного состава по депо и типу транспорта."
+    columns:
+      - name: mart_vehicle_availability_daily_id
+        tests:
+          - not_null
+          - unique
+      - name: service_date
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: depot_id
+        tests:
+          - not_null
+      - name: transport_mode
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["electric_bus", "tram"]
+      - name: total_vehicle_count
+        tests:
+          - not_null
+      - name: active_vehicle_count
+        tests:
+          - not_null
+      - name: inactive_vehicle_count
+        tests:
+          - not_null
+      - name: utilization_rate_pct
+        tests:
+          - not_null
+
+  - name: mart_trip_failure_reasons_daily
+    description: "Дневная витрина причин срывов и проблем исполнения рейсов по депо и типу транспорта."
+    columns:
+      - name: mart_trip_failure_reasons_daily_id
+        tests:
+          - not_null
+          - unique
+      - name: service_date
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: depot_id
+        tests:
+          - not_null
+      - name: transport_mode
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["electric_bus", "tram"]
+      - name: issue_reason_category
+        tests:
+          - not_null
+      - name: affected_trip_count
+        tests:
+          - not_null
+      - name: affected_route_count
+        tests:
+          - not_null
+      - name: total_planned_trip_count
+        tests:
+          - not_null
+      - name: affected_trip_share_pct
+        tests:
+          - not_null

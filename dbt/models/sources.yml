@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Сырые таблицы, загруженные в PostgreSQL без бизнес-трансформаций."
+    tables:
+      - name: vehicles
+        description: "Реестр подвижного состава."
+        loaded_at_field: ingested_at
+      - name: routes
+        description: "Справочник маршрутов."
+        loaded_at_field: ingested_at
+      - name: planned_trips
+        description: "Плановые рейсы транспортного дня."
+        loaded_at_field: ingested_at
+      - name: trip_events
+        description: "Фактические события по рейсам."
+        loaded_at_field: ingested_at
+      - name: telemetry_daily
+        description: "Суточные агрегаты телеметрии по транспортным средствам."
+        loaded_at_field: ingested_at
+      - name: maintenance_events
+        description: "События ремонта и внеплановых простоев."
+        loaded_at_field: ingested_at
+      - name: weather_daily
+        description: "Погодные условия транспортного дня."
+        loaded_at_field: ingested_at

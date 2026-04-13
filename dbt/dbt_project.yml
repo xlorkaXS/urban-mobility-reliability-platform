@@ -1,0 +1,30 @@
+name: urban_mobility_reliability
+version: 1.0.0
+config-version: 2
+
+profile: urban_mobility_reliability
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+
+clean-targets:
+  - target
+  - dbt_packages
+  - logs
+
+models:
+  urban_mobility_reliability:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +materialized: view
+      +schema: staging
+    core:
+      +materialized: table
+      +schema: core
+    marts:
+      +materialized: table
+      +schema: marts

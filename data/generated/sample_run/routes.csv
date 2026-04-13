@@ -1,0 +1,7 @@
+route_id,transport_mode,depot_id,route_name,line_length_km,planned_runtime_min
+R001,electric_bus,DEPOT_NORTH,North Circular,18.4,62
+R002,electric_bus,DEPOT_NORTH,University Connector,12.7,48
+R003,electric_bus,DEPOT_SOUTH,Riverside Express,21.1,70
+R004,electric_bus,DEPOT_SOUTH,Airport Feeder,16.9,58
+R101,tram,DEPOT_NORTH,Central Tram Loop,14.2,52
+R102,tram,DEPOT_SOUTH,Industrial Line,19.3,66

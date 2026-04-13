@@ -1,0 +1,10 @@
+.venv/
+.local/
+__pycache__/
+*.pyc
+.pytest_cache/
+dbt_packages/
+logs/
+target/
+dbt/.user.yml
+Thumbs.db

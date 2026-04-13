@@ -1,0 +1,98 @@
+version: 2
+
+models:
+  - name: dim_vehicle
+    description: "Измерение подвижного состава."
+    columns:
+      - name: vehicle_id
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_route
+    description: "Измерение маршрутов."
+    columns:
+      - name: route_id
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_date
+    description: "Календарное измерение по транспортным дням."
+    columns:
+      - name: date_day
+        tests:
+          - not_null
+          - unique
+
+  - name: fct_vehicle_downtime
+    description: "Факт технических простоев и обслуживания."
+    columns:
+      - name: maintenance_event_id
+        tests:
+          - not_null
+          - unique
+      - name: vehicle_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_vehicle')
+                field: vehicle_id
+
+  - name: fct_vehicle_operations_daily
+    description: "Ежедневный факт активности транспортного средства: телеметрия, участие в рейсах и влияние простоев."
+    columns:
+      - name: vehicle_operation_day_id
+        tests:
+          - not_null
+          - unique
+      - name: service_date
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: vehicle_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_vehicle')
+                field: vehicle_id
+
+  - name: fct_trip_execution
+    description: "Факт выполнения плановых рейсов с привязкой к фактическим событиям, погоде и техсобытиям."
+    columns:
+      - name: planned_trip_id
+        tests:
+          - not_null
+          - unique
+      - name: route_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_route')
+                field: route_id
+      - name: vehicle_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_vehicle')
+                field: vehicle_id
+      - name: service_date
+        tests:
+          - not_null
+      - name: execution_status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - completed
+                  - cancelled
+                  - started_not_completed
+                  - dispatched_not_started
+                  - planned_without_events

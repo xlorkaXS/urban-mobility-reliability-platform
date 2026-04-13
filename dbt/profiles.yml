@@ -1,0 +1,12 @@
+urban_mobility_reliability:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('PGHOST', '127.0.0.1') }}"
+      port: "{{ env_var('PGPORT', '55432') | int }}"
+      dbname: "{{ env_var('PGDATABASE', 'urban_mobility') }}"
+      user: "{{ env_var('PGUSER', 'postgres') }}"
+      password: "{{ env_var('PGPASSWORD', '') }}"
+      schema: analytics
+      threads: 4

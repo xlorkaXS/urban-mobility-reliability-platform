@@ -1,0 +1,13 @@
+vehicle_id,transport_mode,depot_id,commissioned_at,capacity,energy_type
+EBUS_001,electric_bus,DEPOT_NORTH,2021-01-01,85,battery
+EBUS_002,electric_bus,DEPOT_NORTH,2021-01-02,85,battery
+EBUS_003,electric_bus,DEPOT_NORTH,2021-01-03,85,battery
+EBUS_004,electric_bus,DEPOT_NORTH,2021-01-04,85,battery
+EBUS_005,electric_bus,DEPOT_SOUTH,2021-01-05,85,battery
+EBUS_006,electric_bus,DEPOT_SOUTH,2021-01-06,85,battery
+EBUS_007,electric_bus,DEPOT_SOUTH,2021-01-07,85,battery
+EBUS_008,electric_bus,DEPOT_SOUTH,2021-01-08,85,battery
+TRAM_001,tram,DEPOT_NORTH,2019-06-03,180,catenary
+TRAM_002,tram,DEPOT_NORTH,2019-06-06,180,catenary
+TRAM_003,tram,DEPOT_SOUTH,2019-06-09,180,catenary
+TRAM_004,tram,DEPOT_SOUTH,2019-06-12,180,catenary

@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: stg_vehicles
+    description: "Очищенный справочник транспортных средств."
+    columns:
+      - name: vehicle_id
+        tests:
+          - not_null
+          - unique
+      - name: transport_mode
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["electric_bus", "tram"]
+
+  - name: stg_routes
+    description: "Очищенный справочник маршрутов."
+    columns:
+      - name: route_id
+        tests:
+          - not_null
+          - unique
+      - name: transport_mode
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["electric_bus", "tram"]
+
+  - name: stg_planned_trips
+    description: "Плановые рейсы без дублей."
+    columns:
+      - name: planned_trip_id
+        tests:
+          - not_null
+          - unique
+      - name: route_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_routes')
+                field: route_id
+      - name: service_date
+        tests:
+          - not_null
+
+  - name: stg_trip_events
+    description: "Фактические события по рейсам после нормализации."
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+      - name: planned_trip_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_planned_trips')
+                field: planned_trip_id
+      - name: event_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - vehicle_dispatched
+                  - trip_started
+                  - trip_completed
+                  - trip_cancelled
+
+  - name: stg_telemetry_daily
+    description: "Суточная телеметрия по транспортным средствам."
+    columns:
+      - name: vehicle_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_vehicles')
+                field: vehicle_id
+      - name: service_date
+        tests:
+          - not_null
+
+  - name: stg_maintenance_events
+    description: "События обслуживания и технических простоев."
+    columns:
+      - name: maintenance_event_id
+        tests:
+          - not_null
+          - unique
+      - name: vehicle_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_vehicles')
+                field: vehicle_id
+      - name: severity
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["low", "medium", "high"]
+
+  - name: stg_weather_daily
+    description: "Погодные условия по транспортному дню."
+    columns:
+      - name: service_date
+        tests:
+          - not_null
+          - unique
